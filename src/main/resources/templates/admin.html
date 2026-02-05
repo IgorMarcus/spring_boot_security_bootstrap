@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head>
+    <title>Admin Page</title>
+</head>
+<body>
+<h1>Admin Page</h1>
+
+<div sec:authorize="isAuthenticated()">
+    <p>Welcome, Admin: <span sec:authentication="name"></span></p>
+    <p>Your roles: <span sec:authentication="principal.authorities"></span></p>
+
+    <form th:action="@{/logout}" method="post">
+        <input type="submit" value="Logout"/>
+    </form>
+
+    <br>
+    <a th:href="@{/user}">Go to User Page</a>
+</div>
+</body>
+</html>
